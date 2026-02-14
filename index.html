@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Te quiero Araceli</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b2a6b, #070b1a 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+    }
+
+    /* Estrellas */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 80% 30%, white, transparent),
+        radial-gradient(1px 1px at 60% 50%, white, transparent),
+        radial-gradient(2px 2px at 90% 80%, white, transparent),
+        radial-gradient(1px 1px at 40% 10%, white, transparent),
+        radial-gradient(2px 2px at 15% 85%, white, transparent),
+        radial-gradient(1px 1px at 75% 60%, white, transparent);
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    /* Luna */
+    .moon {
+      position: absolute;
+      top: 40px;
+      right: 50px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle at 30% 30%, #fff, #d7d7ff);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255,255,255,0.4);
+      z-index: 1;
+    }
+
+    /* Contenedor */
+    .scene {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Árbol */
+    .tree {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 520px;
+    }
+
+    /* Tronco */
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 280px;
+      background: linear-gradient(#6b3e2e, #2a140f);
+      border-radius: 45px;
+      box-shadow: inset -12px 0 0 rgba(255,255,255,0.06);
+    }
+
+    /* Nombre en el tronco */
+    .name {
+      position: absolute;
+      bottom: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffd1e6;
+      text-shadow: 0 0 8px rgba(255, 46, 120, 0.8);
+      letter-spacing: 1px;
+    }
+
+    /* Copa del árbol */
+    .top {
+      position: absolute;
+      bottom: 240px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 270px;
+      height: 230px;
+      background: radial-gradient(circle at top, #ff5a9e, #ff2e78);
+      border-radius: 50%;
+      filter: drop-shadow(0px 12px 12px rgba(0,0,0,0.25));
+    }
+
+    .top::before, .top::after {
+      content: "";
+      position: absolute;
+      background: radial-gradient(circle at top, #ff77b2, #ff2e78);
+      border-radius: 50%;
+    }
+
+    .top::before {
+      width: 190px;
+      height: 170px;
+      top: -45px;
+      left: -45px;
+    }
+
+    .top::after {
+      width: 190px;
+      height: 170px;
+      top: -45px;
+      right: -45px;
+    }
+
+    /* Botón */
+    .love-btn {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff2e78, #ff77b2);
+      color: white;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .love-btn:hover {
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    /* Mensaje */
+    .message {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 18px;
+      color: #ffd1e6;
+      box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+      display: none;
+      z-index: 10;
+      text-align: center;
+      max-width: 340px;
+      text-shadow: 0 0 10px rgba(255, 46, 120, 0.6);
+    }
+
+    /* Corazones que caen */
+    .heart {
+      position: absolute;
+      top: -30px;
+      width: 18px;
+      height: 18px;
+      background: #ff2e78;
+      transform: rotate(45deg);
+      opacity: 0.9;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 46, 120, 0.8));
+      z-index: 5;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #ff2e78;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -9px;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(45deg);
+      }
+      100% {
+        transform: translateY(115vh) rotate(45deg);
+      }
+    }
+
+    /* Suelo */
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+      z-index: 2;
+    }
+
+    /* Brillito */
+    .glow {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,46,120,0.25), transparent 70
